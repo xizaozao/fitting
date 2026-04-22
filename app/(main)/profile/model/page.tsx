@@ -8,6 +8,7 @@
  */
 'use client'
 
+import { Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
@@ -24,7 +25,7 @@ interface StoredModel {
   modelImage?: string
 }
 
-export default function ModelManagementPage() {
+function ModelManagementContent() {
   const searchParams = useSearchParams()
   const justCreated = searchParams.get('created') === 'true'
 
@@ -127,5 +128,19 @@ export default function ModelManagementPage() {
       )}
     </div>
     </Container>
+  )
+}
+
+export default function ModelManagementPage() {
+  return (
+    <Suspense fallback={
+      <Container>
+        <div className="py-16 text-center">
+          <p className="text-secondary">加载中...</p>
+        </div>
+      </Container>
+    }>
+      <ModelManagementContent />
+    </Suspense>
   )
 }

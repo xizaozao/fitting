@@ -13,12 +13,12 @@ interface PendingModelData {
   frontImage?: string
   sideImage?: string
   modelImage?: string
-  height: number
-  shoulderWidth: number
-  bust: number
-  waist: number
-  hip: number
-  inseam: number
+  height: string | number
+  shoulderWidth: string | number
+  bust: string | number
+  waist: string | number
+  hip: string | number
+  inseam: string | number
 }
 
 export default function ModelPreviewPage() {
@@ -54,21 +54,21 @@ export default function ModelPreviewPage() {
 
     if (data.type === 'manual') {
       setMeasurements({
-        height: parseFloat(data.height) || 170,
-        shoulderWidth: parseFloat(data.shoulderWidth) || 44,
-        bust: parseFloat(data.bust) || 88,
-        waist: parseFloat(data.waist) || 72,
-        hip: parseFloat(data.hip) || 92,
-        inseam: parseFloat(data.inseam) || 75,
+        height: typeof data.height === 'string' ? parseFloat(data.height) || 170 : data.height || 170,
+        shoulderWidth: typeof data.shoulderWidth === 'string' ? parseFloat(data.shoulderWidth) || 44 : data.shoulderWidth || 44,
+        bust: typeof data.bust === 'string' ? parseFloat(data.bust) || 88 : data.bust || 88,
+        waist: typeof data.waist === 'string' ? parseFloat(data.waist) || 72 : data.waist || 72,
+        hip: typeof data.hip === 'string' ? parseFloat(data.hip) || 92 : data.hip || 92,
+        inseam: typeof data.inseam === 'string' ? parseFloat(data.inseam) || 75 : data.inseam || 75,
       })
     } else {
       setMeasurements({
-        height: data.height || 170,
-        shoulderWidth: data.shoulderWidth || 44,
-        bust: data.bust || 88,
-        waist: data.waist || 72,
-        hip: data.hip || 92,
-        inseam: data.inseam || 75,
+        height: typeof data.height === 'string' ? parseFloat(data.height) || 170 : data.height || 170,
+        shoulderWidth: typeof data.shoulderWidth === 'string' ? parseFloat(data.shoulderWidth) || 44 : data.shoulderWidth || 44,
+        bust: typeof data.bust === 'string' ? parseFloat(data.bust) || 88 : data.bust || 88,
+        waist: typeof data.waist === 'string' ? parseFloat(data.waist) || 72 : data.waist || 72,
+        hip: typeof data.hip === 'string' ? parseFloat(data.hip) || 92 : data.hip || 92,
+        inseam: typeof data.inseam === 'string' ? parseFloat(data.inseam) || 75 : data.inseam || 75,
       })
     }
   }, [router])
