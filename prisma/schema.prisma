@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  phone     String?
+  password  String
+  hasModel  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  digitalModel  DigitalModel?
+  tryOnRecords  TryOnRecord[]
+}
+
+enum ModelType {
+  photo
+  manual
+}
+
+enum BodyType {
+  slim
+  normal
+  athletic
+  plus
+}
+
+model DigitalModel {
+  id            String    @id @default(cuid())
+  userId        String    @unique
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type          ModelType
+  photoUrl      String?
+  height        Float
+  shoulderWidth Float
+  bust          Float
+  waist         Float
+  hip           Float
+  inseam        Float
+  bodyType      BodyType
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  tryOnRecords TryOnRecord[]
+}
+
+enum ProductCategory {
+  tops
+  bottoms
+  dresses
+  outerwear
+}
+
+model Product {
+  id          String          @id @default(cuid())
+  name        String
+  category    ProductCategory
+  price       Float
+  images      String[]
+  sizes       String[]
+  colors      String[]
+  description String
+  tryOnImages Json
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  tryOnRecords TryOnRecord[]
+}
+
+model TryOnRecord {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  modelId         String
+  model           DigitalModel @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  productId       String
+  product         Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  size            String
+  color           String
+  tryOnImageUrl   String
+  createdAt       DateTime @default(now())
+}
