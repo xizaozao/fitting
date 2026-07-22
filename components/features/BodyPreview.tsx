@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { BodyMeasurement, BodyType } from '@/lib/mock/bodyTypes'
 
 interface BodyPreviewProps {
@@ -18,20 +17,20 @@ export function BodyPreview({ measurements, bodyType, modelImage }: BodyPreviewP
   }[bodyType]
 
   return (
-    <div className="relative bg-surface rounded-card p-8 flex justify-center">
-      <div className="relative" style={{ height: '400px', width: '200px' }}>
+    <div className="bg-surface rounded-card p-8 flex items-center justify-center" style={{ minHeight: '400px' }}>
+      <div className="flex items-center justify-center w-full" style={{ maxWidth: '280px' }}>
         {modelImage ? (
-          <Image
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
             src={modelImage}
             alt="数字模型"
-            fill
-            className="object-contain"
+            className="w-full h-auto object-contain rounded"
           />
         ) : (
           <svg
             viewBox="0 0 200 400"
-            className="w-full h-full"
-            style={{ transform: `scale(${scaleFactor})`, transformOrigin: 'top center' }}
+            className="w-full"
+            style={{ maxHeight: '400px', transform: `scale(${scaleFactor})`, transformOrigin: 'top center' }}
           >
             {/* Head */}
             <ellipse cx="100" cy="40" rx="25" ry="30" fill="#D1D5DB" stroke="#9CA3AF" strokeWidth="2" />

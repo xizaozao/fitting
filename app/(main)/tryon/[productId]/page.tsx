@@ -9,6 +9,17 @@ import { bodyTypeLabels, BodyType } from '@/lib/mock/bodyTypes'
 import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 
+// 根据商品类别匹配合适的场景背景和自然姿势
+function getSceneForCategory(category: string): string {
+  const scenes: Record<string, string> = {
+    tops: 'sunny urban street with modern architecture, casually walking with hands in pockets',
+    bottoms: 'city park with trees and natural light, standing naturally with slight lean against a railing',
+    dresses: 'seaside promenade with ocean view, walking gracefully with a gentle breeze',
+    outerwear: 'forest path with autumn leaves, standing with arms relaxed at sides looking into the distance',
+  }
+  return scenes[category] || 'modern city street, natural standing pose with relaxed posture'
+}
+
 function TryOnContent() {
   const params = useParams()
   const searchParams = useSearchParams()
@@ -72,6 +83,7 @@ function TryOnContent() {
           userImage: userImage,
           productImage: product!.images[0],
           size: size,
+          scene: getSceneForCategory(product!.category),
           extraImage: matchingProduct?.images[0],
           extraPrompt: matchingProduct
             ? product!.category === 'tops'

@@ -21,6 +21,11 @@ interface PendingModelData {
   inseam: string | number
 }
 
+function toFixed2(n: string | number, fallback: number): number {
+  const val = typeof n === 'string' ? parseFloat(n) : n
+  return Number((isNaN(val) ? fallback : val).toFixed(2))
+}
+
 export default function ModelPreviewPage() {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
@@ -54,21 +59,21 @@ export default function ModelPreviewPage() {
 
     if (data.type === 'manual') {
       setMeasurements({
-        height: typeof data.height === 'string' ? parseFloat(data.height) || 170 : data.height || 170,
-        shoulderWidth: typeof data.shoulderWidth === 'string' ? parseFloat(data.shoulderWidth) || 44 : data.shoulderWidth || 44,
-        bust: typeof data.bust === 'string' ? parseFloat(data.bust) || 88 : data.bust || 88,
-        waist: typeof data.waist === 'string' ? parseFloat(data.waist) || 72 : data.waist || 72,
-        hip: typeof data.hip === 'string' ? parseFloat(data.hip) || 92 : data.hip || 92,
-        inseam: typeof data.inseam === 'string' ? parseFloat(data.inseam) || 75 : data.inseam || 75,
+        height: toFixed2(data.height, 170),
+        shoulderWidth: toFixed2(data.shoulderWidth, 44),
+        bust: toFixed2(data.bust, 88),
+        waist: toFixed2(data.waist, 72),
+        hip: toFixed2(data.hip, 92),
+        inseam: toFixed2(data.inseam, 75),
       })
     } else {
       setMeasurements({
-        height: typeof data.height === 'string' ? parseFloat(data.height) || 170 : data.height || 170,
-        shoulderWidth: typeof data.shoulderWidth === 'string' ? parseFloat(data.shoulderWidth) || 44 : data.shoulderWidth || 44,
-        bust: typeof data.bust === 'string' ? parseFloat(data.bust) || 88 : data.bust || 88,
-        waist: typeof data.waist === 'string' ? parseFloat(data.waist) || 72 : data.waist || 72,
-        hip: typeof data.hip === 'string' ? parseFloat(data.hip) || 92 : data.hip || 92,
-        inseam: typeof data.inseam === 'string' ? parseFloat(data.inseam) || 75 : data.inseam || 75,
+        height: toFixed2(data.height, 170),
+        shoulderWidth: toFixed2(data.shoulderWidth, 44),
+        bust: toFixed2(data.bust, 88),
+        waist: toFixed2(data.waist, 72),
+        hip: toFixed2(data.hip, 92),
+        inseam: toFixed2(data.inseam, 75),
       })
     }
   }, [router])

@@ -3,7 +3,7 @@ import { generateTryOnImage } from '@/lib/volcano'
 
 export async function POST(request: NextRequest) {
   try {
-    const { userImage, productImage, size, extraImage, extraPrompt } = await request.json()
+    const { userImage, productImage, size, extraImage, extraPrompt, scene } = await request.json()
 
     if (!userImage || !productImage) {
       return NextResponse.json(
@@ -12,7 +12,23 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const result = await generateTryOnImage(userImage, productImage, size, extraImage, extraPrompt)
+    const result = await generateTryOnImage(userImage, productImage, size, extraImage, extraPrompt, scene)
+
+    // 尝试代理图片，避免 TOS 外链无法访问
+    if (result.imageUrl && !result.imageUrl.startsWith('data:')) {
+      try {
+        const imageRes = await fetch(result.imageUrl, { signal: AbortSignal.timeout(10000) })
+        if (imageRes.ok) {
+          const blob = await imageRes.blob()
+          const buffer = Buffer.from(await blob.arrayBuffer())
+          const base64 = buffer.toString('base64')
+          const mime = blob.type || 'image/jpeg'
+          result.imageUrl = `data:${mime};base64,${base64}`
+        }
+      } catch {
+        console.warn('Failed to proxy try-on image from TOS, using original URL')
+      }
+    }
 
     return NextResponse.json({
       success: true,

@@ -76,12 +76,12 @@ export default function ManualCreatePage() {
     } = {
       type: 'manual',
       measurements: {
-        height: parseFloat(formData.height),
-        shoulderWidth: parseFloat(formData.shoulderWidth),
-        bust: parseFloat(formData.bust),
-        waist: parseFloat(formData.waist),
-        hip: parseFloat(formData.hip),
-        inseam: parseFloat(formData.inseam),
+        height: Number(parseFloat(formData.height).toFixed(2)),
+        shoulderWidth: Number(parseFloat(formData.shoulderWidth).toFixed(2)),
+        bust: Number(parseFloat(formData.bust).toFixed(2)),
+        waist: Number(parseFloat(formData.waist).toFixed(2)),
+        hip: Number(parseFloat(formData.hip).toFixed(2)),
+        inseam: Number(parseFloat(formData.inseam).toFixed(2)),
       },
     }
 
@@ -119,49 +119,55 @@ export default function ManualCreatePage() {
           label="身高 (cm)"
           name="height"
           type="number"
+          step="0.01"
           value={formData.height}
           onChange={handleChange}
-          placeholder="170"
+          placeholder="170.00"
         />
         <Input
           label="肩宽 (cm)"
           name="shoulderWidth"
           type="number"
+          step="0.01"
           value={formData.shoulderWidth}
           onChange={handleChange}
-          placeholder="42"
+          placeholder="42.00"
         />
         <Input
           label="胸围 (cm)"
           name="bust"
           type="number"
+          step="0.01"
           value={formData.bust}
           onChange={handleChange}
-          placeholder="88"
+          placeholder="88.00"
         />
         <Input
           label="腰围 (cm)"
           name="waist"
           type="number"
+          step="0.01"
           value={formData.waist}
           onChange={handleChange}
-          placeholder="72"
+          placeholder="72.00"
         />
         <Input
           label="臀围 (cm)"
           name="hip"
           type="number"
+          step="0.01"
           value={formData.hip}
           onChange={handleChange}
-          placeholder="92"
+          placeholder="92.00"
         />
         <Input
           label="腿长/内缝长 (cm)"
           name="inseam"
           type="number"
+          step="0.01"
           value={formData.inseam}
           onChange={handleChange}
-          placeholder="75"
+          placeholder="75.00"
         />
       </div>
 

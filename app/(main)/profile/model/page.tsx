@@ -90,27 +90,27 @@ function ModelManagementContent() {
                 </div>
                 <div className="flex justify-between py-2 border-b border-border">
                   <span className="text-secondary">身高</span>
-                  <span>{modelData.measurements.height} cm</span>
+                  <span>{modelData.measurements.height.toFixed(2)} cm</span>
                 </div>
                 <div className="flex justify-between py-2 border-b border-border">
                   <span className="text-secondary">肩宽</span>
-                  <span>{modelData.measurements.shoulderWidth} cm</span>
+                  <span>{modelData.measurements.shoulderWidth.toFixed(2)} cm</span>
                 </div>
                 <div className="flex justify-between py-2 border-b border-border">
                   <span className="text-secondary">胸围</span>
-                  <span>{modelData.measurements.bust} cm</span>
+                  <span>{modelData.measurements.bust.toFixed(2)} cm</span>
                 </div>
                 <div className="flex justify-between py-2 border-b border-border">
                   <span className="text-secondary">腰围</span>
-                  <span>{modelData.measurements.waist} cm</span>
+                  <span>{modelData.measurements.waist.toFixed(2)} cm</span>
                 </div>
                 <div className="flex justify-between py-2 border-b border-border">
                   <span className="text-secondary">臀围</span>
-                  <span>{modelData.measurements.hip} cm</span>
+                  <span>{modelData.measurements.hip.toFixed(2)} cm</span>
                 </div>
                 <div className="flex justify-between py-2">
                   <span className="text-secondary">腿长</span>
-                  <span>{modelData.measurements.inseam} cm</span>
+                  <span>{modelData.measurements.inseam.toFixed(2)} cm</span>
                 </div>
               </div>
 

@@ -12,14 +12,22 @@ export async function generateTryOnImage(
   productImage: string,
   size?: string,
   extraImage?: string,
-  extraPrompt?: string
+  extraPrompt?: string,
+  scene?: string
 ): Promise<TryOnResponse> {
   if (!API_KEY) {
     throw new Error('VOLCANO_API_KEY is not set')
   }
 
   const images = [userImage, productImage]
-  let prompt = `Virtual try-on: Replace the person's clothing with the garment shown in the second image. Maintain the person's face, body shape, pose, and proportions exactly. The new garment should look naturally worn on the person's body. High quality fashion photography, full body shot, clean studio background.`
+  let prompt = `Virtual try-on: Replace the person's clothing with the garment shown in the second image. Maintain the person's face, body shape, pose, and proportions exactly. The new garment should look naturally worn on the person's body. High quality fashion photography, full body shot.`
+
+  // 根据衣服类型匹配合适的场景背景和姿势
+  if (scene) {
+    prompt += ` The person is ${scene}, natural lighting matching the environment.`
+  } else {
+    prompt += ` The person has a natural, relaxed pose matching the clothing style. Choose an appropriate lifestyle scene background that matches the style of the clothing.`
+  }
 
   if (size) {
     prompt += ` The garment size is ${size}. Adjust the fit accordingly.`
@@ -37,11 +45,12 @@ export async function generateTryOnImage(
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      model: 'doubao-seedream-4-5-251128',
+      model: 'doubao-seedream-4-0-250828',
       prompt: prompt,
       image: images,
       size: '2k',
       watermark: false,
+      response_format: 'b64_json',
     }),
   })
 
@@ -54,6 +63,16 @@ export async function generateTryOnImage(
 
   if (data.error) {
     throw new Error(`Volcano API error: ${data.error.message || data.error}`)
+  }
+
+  // 优先使用 b64_json 格式，避免 TOS 外链无法访问
+  const b64Json = data.data?.[0]?.b64_json
+  if (b64Json) {
+    return {
+      imageUrl: `data:image/jpeg;base64,${b64Json}`,
+      inferenceTime: data.timings?.inference,
+      seed: data.seed,
+    }
   }
 
   return {

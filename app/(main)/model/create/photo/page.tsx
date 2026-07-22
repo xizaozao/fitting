@@ -77,12 +77,12 @@ export default function PhotoCreatePage() {
       await new Promise((resolve) => setTimeout(resolve, 500))
 
       const mockMeasurements = {
-        height: 170 + Math.random() * 10,
-        shoulderWidth: 42 + Math.random() * 4,
-        bust: 88 + Math.random() * 8,
-        waist: 72 + Math.random() * 6,
-        hip: 92 + Math.random() * 6,
-        inseam: 75 + Math.random() * 5,
+        height: Number((170 + Math.random() * 10).toFixed(2)),
+        shoulderWidth: Number((42 + Math.random() * 4).toFixed(2)),
+        bust: Number((88 + Math.random() * 8).toFixed(2)),
+        waist: Number((72 + Math.random() * 6).toFixed(2)),
+        hip: Number((92 + Math.random() * 6).toFixed(2)),
+        inseam: Number((75 + Math.random() * 5).toFixed(2)),
       }
 
       // 存储到 sessionStorage 供预览页使用
