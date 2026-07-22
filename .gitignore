@@ -12,10 +12,13 @@ dist/
 # Testing
 coverage/
 
+# Environment files
+.env
+.env*.local
+*.pem
+
 # Misc
 .DS_Store
-*.pem
-.env*.local
 
 # Debug
 npm-debug.log*
